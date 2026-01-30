@@ -1,0 +1,11 @@
+[package]
+name = "dat_reader"
+version = "0.1.0"
+edition = "2021"
+
+
+[dependencies]
+campbell-fp2 = { path = "../campbell-fp2" }
+
+chrono = "0.4"
+numfmt = "1.2.0"
