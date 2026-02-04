@@ -553,26 +553,52 @@ pub fn parse_tob3_many<P: AsRef<Path>>(
 pub fn parse_tob3(input_path: &str, output_path: &str) -> Result<(), Box<dyn Error>> {
     parse_tob3_many(&[input_path], output_path)
 }
-
 #[cfg(test)]
 mod tests {
-    use super::parse_tob3;
+    use crate::cs::parse_many;
     use std::fs;
     use std::path::Path;
 
     #[test]
-    fn test_parse_tob3_with_sample_files() {
-        let input_path = "tests/ten_second2532.csv";
+    fn test_parse_many_tob3() {
+        let input_paths = &["tests/ten_second2532.dat"];
         let output_path = "tests/output_test.csv";
-        // Try to parse the file
-        let result = parse_tob3(input_path, output_path);
-        assert!(result.is_ok(), "parse_tob3 failed: {:?}", result);
-        // Check that output file was created
+
+        let result = parse_many(input_paths, output_path);
+        assert!(result.is_ok(), "parse_many failed: {:?}", result);
+
         assert!(Path::new(output_path).exists(), "Output file not created");
-        // Optionally, compare output to reference
         let output = fs::read_to_string(output_path).expect("Failed to read output file");
         assert!(!output.is_empty(), "Output file is empty");
-        // Clean up
+
         let _ = fs::remove_file(output_path);
+    }
+
+    #[test]
+    fn tob3_header_requires_six_lines() {
+        use std::fs::File;
+        use std::io::{BufReader, Write};
+
+        let mut p = std::env::temp_dir();
+        p.push("dr_tob3_short_header.dat");
+
+        {
+            let mut f = File::create(&p).unwrap();
+            writeln!(f, "\"TOB3\",\"x\"").unwrap();
+            writeln!(f, "\"meta\"").unwrap();
+            // only 2 lines; should fail
+        }
+
+        let file = File::open(&p).unwrap();
+        let mut reader = BufReader::new(file);
+        let err = super::read_tob3_header(&mut reader)
+            .err()
+            .expect("expected error");
+        assert!(err
+            .to_string()
+            .to_ascii_lowercase()
+            .contains("not enough header lines"));
+
+        let _ = std::fs::remove_file(&p);
     }
 }

@@ -26,6 +26,7 @@ checksum = "5dd9dc738b7a8311c7ade152424974d8115f2cdad61e8dab8dac9f2362298510"
 [[package]]
 name = "campbell-fp2"
 version = "0.1.0"
+source = "git+https://github.com/jrjdavidson/campbell-fp2#8844e3ed72182e9ac4605c8c98dcb5e98270db6b"
 
 [[package]]
 name = "cc"

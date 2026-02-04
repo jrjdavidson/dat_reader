@@ -5,7 +5,7 @@ edition = "2021"
 
 
 [dependencies]
-campbell-fp2 = { path = "../campbell-fp2" }
+campbell-fp2 = { git = "https://github.com/jrjdavidson/campbell-fp2" }
 
 chrono = "0.4"
 numfmt = "1.2.0"
